@@ -295,9 +295,11 @@ These tests validate application behavior. Wider evaluation with independent fre
 
 The standalone server listens on localhost. Cross-device invitations require a shared HTTPS deployment, such as the linked public website.
 
-## Future scope
+## Proposed Round 3 improvements
 
-Potential next steps include controlled comparison of revisions to approved briefs, regional-language and voice input, document and email-based requirement extraction, and integrations with project management platforms.
+1. **Approved-brief change review.** Compare a proposed change with the approved version, see which requirements it affects, and accept or defer it.
+2. **Source-linked document import.** Import a text-based PDF and review the page and quotation behind each extracted requirement.
+3. **Voice intake.** Clients can dictate their request, correct the transcript and approve the wording before clarification begins.
 
 ## Team IdeaMAtch
 
