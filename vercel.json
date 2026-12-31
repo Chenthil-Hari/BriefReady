@@ -4,18 +4,63 @@
   "outputDirectory": "dist",
   "framework": null,
   "functions": {
-    "api/handler.js": { "maxDuration": 30 }
+    "api/handler.js": {
+      "maxDuration": 30
+    }
   },
   "rewrites": [
-    { "source": "/", "has": [{ "type": "query", "key": "invite" }], "destination": "/client.html" },
-    { "source": "/client", "destination": "/client.html" },
-    { "source": "/developer", "destination": "/developer.html" },
-    { "source": "/api/:endpoint*", "destination": "/api/handler?__br_route=/api/:endpoint*" },
-    { "source": "/plan", "destination": "/api/handler?__br_route=/plan" },
-    { "source": "/suggest", "destination": "/api/handler?__br_route=/suggest" },
-    { "source": "/status", "destination": "/api/handler?__br_route=/status" }
+    {
+      "source": "/client",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/developer",
+      "destination": "/developer.html"
+    },
+    {
+      "source": "/api/:endpoint*",
+      "destination": "/api/handler?__br_route=/api/:endpoint*"
+    },
+    {
+      "source": "/plan",
+      "destination": "/api/handler?__br_route=/plan"
+    },
+    {
+      "source": "/suggest",
+      "destination": "/api/handler?__br_route=/suggest"
+    },
+    {
+      "source": "/status",
+      "destination": "/api/handler?__br_route=/status"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Content-Type-Options", "value": "nosniff" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "invite",
+          "value": "(?<token>[a-f0-9]{64})"
+        }
+      ],
+      "destination": "/client?invite=:token",
+      "permanent": false
+    }
   ]
 }

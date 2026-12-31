@@ -545,6 +545,9 @@ test('HTTP end-to-end: pages, accounts, isolated projects, invitation, approval,
     assert.equal((await call('/api/projects',undefined,secondCookie)).json.projects.length,0);
     assert.equal((await call(`/api/invite/${project.invite}`)).json.version,0);
     assert.equal((await fetch(`${server.address}/?invite=${project.invite}`)).status,200);
+    const invitationPage=await fetch(`${server.address}/client?invite=${project.invite}`);
+    assert.equal(invitationPage.status,200);
+    assert.match(await invitationPage.text(),/Requirements checklist/);
     assert.equal((await call(`/api/invite/${'0'.repeat(64)}`)).response.status,404);
     const approvalPath=`/api/invite/${project.invite}/approve`;
     assert.equal((await call(approvalPath,{description:EXAMPLE,answers:{...bakery,channel:'Online checkout'},version:0})).response.status,400);
