@@ -449,8 +449,8 @@ test('demo projects validate, persist revisions, reject stale approval, and rese
   }
 });
 
-async function launch(dbPath) {
-  const child = spawn(process.execPath,['server.js'],{env:{...process.env,PORT:'0',GEMINI_API_KEY:'',BRIEFREADY_DB_PATH:dbPath},stdio:['ignore','pipe','pipe']});
+async function launch(dbPath,args=['server.js']) {
+  const child = spawn(process.execPath,args,{env:{...process.env,PORT:'0',GEMINI_API_KEY:'',DATABASE_URL:'',POSTGRES_URL:'',VERCEL:'',BRIEFREADY_DB_PATH:dbPath},stdio:['ignore','pipe','pipe']});
   const address = await new Promise((resolve,reject)=>{
     let output='';
     const timer=setTimeout(()=>{child.kill();reject(Error('Server did not start'))},5000);
@@ -584,6 +584,53 @@ test('HTTP end-to-end: pages, accounts, isolated projects, invitation, approval,
     assert.equal((await call('/api/logout',{},loginCookie)).response.status,200);
     assert.equal((await call('/api/projects',undefined,loginCookie)).response.status,401);
   } finally {
+    await stop(server.child);
+    await rm(dbPath,{force:true});
+    await rmdir(folder);
+  }
+});
+
+
+test('Vercel API entry handles rewritten routes and parsed JSON bodies', async()=>{
+  const folder=await mkdtemp(join(tmpdir(),'briefready-vercel-test-'));
+  const dbPath=join(folder,'test.sqlite');
+  const runner=`
+    import http from 'node:http';
+    import handler from './api/handler.js';
+    http.createServer(async(req,res)=>{
+      if(req.method==='POST'){
+        let input='';
+        for await(const chunk of req)input+=chunk;
+        req.body=JSON.parse(input);
+      }
+      await handler(req,res);
+    }).listen(0,'127.0.0.1',function(){console.log('http://localhost:'+this.address().port)});
+  `;
+  const server=await launch(dbPath,['--input-type=module','-e',runner]);
+  const routed=async(path,data,cookie)=>{
+    const response=await fetch(server.address+'/api/handler?__br_route='+encodeURIComponent(path),{
+      method:data===undefined?'GET':'POST',
+      headers:{'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},
+      ...(data===undefined?{}:{body:JSON.stringify(data)})
+    });
+    return {response,data:await response.json()};
+  };
+  try{
+    assert.equal((await routed('/status')).data.ai,false);
+    assert.equal((await routed('/plan',{description:EXAMPLE,phase:'initial',answers:{},questions:[]})).response.status,503);
+    assert.equal((await routed('/.env')).response.status,404);
+    const registered=await routed('/api/register',{name:'Vercel QA',email:'vercel@example.test',password:'vercel-test-password'});
+    assert.equal(registered.response.status,201);
+    const cookie=registered.response.headers.get('set-cookie').split(';')[0];
+    const created=await routed('/api/projects',{title:'Test booking',client:'Example client'},cookie);
+    assert.equal(created.response.status,201);
+    const project=created.data;
+    assert.equal((await routed('/api/invite/'+project.invite)).data.title,'Test booking');
+    assert.equal((await routed('/api/invite/'+project.invite+'/approve',{description:EXAMPLE,answers:bakery,version:0})).response.status,200);
+    assert.equal((await routed('/api/projects',undefined,cookie)).data.projects[0].version,1);
+    assert.equal((await routed('/api/projects/'+project.id+'/delete',{},cookie)).response.status,200);
+    assert.equal((await routed('/api/invite/'+project.invite)).response.status,404);
+  }finally{
     await stop(server.child);
     await rm(dbPath,{force:true});
     await rmdir(folder);

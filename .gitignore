@@ -7,3 +7,5 @@ briefready.sqlite*
 public-site/
 .env.*
 !.env.example
+dist/
+.vercel/

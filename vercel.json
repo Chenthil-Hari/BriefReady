@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "functions": {
+    "api/handler.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "query", "key": "invite" }], "destination": "/client.html" },
+    { "source": "/client", "destination": "/client.html" },
+    { "source": "/developer", "destination": "/developer.html" },
+    { "source": "/api/:endpoint*", "destination": "/api/handler?__br_route=/api/:endpoint*" },
+    { "source": "/plan", "destination": "/api/handler?__br_route=/plan" },
+    { "source": "/suggest", "destination": "/api/handler?__br_route=/suggest" },
+    { "source": "/status", "destination": "/api/handler?__br_route=/status" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Content-Type-Options", "value": "nosniff" }] }
+  ]
+}

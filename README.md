@@ -117,7 +117,7 @@ This workflow makes business decisions explicit and gives the developer observab
 | PDF generation | JavaScript | Build downloadable PDF reports from approved project decisions. |
 | Testing | Node.js built-in test runner | Automated logic, report, AI integration and HTTP workflow tests. |
 
-The public demo is hosted on ChatGPT Sites using a cloud Worker and persistent D1 storage. The repository provides the standalone Node.js and SQLite implementation for local development.
+The public demo is hosted on ChatGPT Sites using a cloud Worker and persistent D1 storage. The repository provides a standalone Node.js and SQLite implementation for local development and a Vercel configuration for serverless deployment using persistent PostgreSQL storage.
 
 ## Project structure
 
@@ -138,6 +138,11 @@ BriefReady/
 ├── report.js                  # Brief summary and acceptance checks
 ├── pdf.js                     # PDF generation and download
 ├── server.js                  # Node.js web server and API routing
+├── storage.js                 # SQLite and PostgreSQL storage
+├── request.js                 # JSON request parsing
+├── api/handler.js             # Vercel serverless API entry point
+├── build.mjs                  # Copy public assets for deployment
+├── vercel.json                # Vercel build and route configuration
 ├── test/
 │   └── briefready.test.js      # Automated test suite
 ├── .env.example                # Environment configuration template
@@ -172,13 +177,14 @@ For a project shared across devices, use the regular developer workspace, create
 - Git
 - A Gemini API key if you want to enable AI-powered questions and suggestions
 
-The application uses built-in Node.js modules and vanilla JavaScript, so no dependency installation or frontend build is required.
+The frontend uses vanilla JavaScript. Install the repository dependencies before running or deploying the project.
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Chenthil-Hari/BriefReady.git
 cd BriefReady
+npm ci
 ```
 
 ### 2. Configure Gemini (optional)
@@ -229,9 +235,27 @@ SQLite creates the local database automatically when the server starts.
 npm test
 ```
 
+## Deploy on Vercel
+
+The repository includes a Vercel configuration. For a durable deployment, use a hosted PostgreSQL database such as Neon from the Vercel Marketplace. The local SQLite database stays on your computer, while a new cloud database stores projects created on Vercel.
+
+1. Import the [GitHub repository](https://github.com/Chenthil-Hari/BriefReady) into Vercel and select the main branch. The included configuration uses the Other framework preset, npm run build and dist as its output directory.
+2. Connect a PostgreSQL database using Vercel's Storage or Marketplace interface. Ensure the project has a DATABASE_URL or POSTGRES_URL environment variable for the production environment.
+3. Add GEMINI_API_KEY and, optionally, GEMINI_MODEL in the project's Environment Variables settings. Keep credentials in the deployment environment.
+4. Deploy the project. The backend creates the required tables when it first connects to the database.
+5. Open the resulting Vercel URL and test the developer's invitation and client approval flow.
+
+The following command builds the static assets for Vercel.
+
+```bash
+npm run build
+```
+
+The dist directory contains only public browser assets. The serverless API is implemented in api/handler.js and uses the same project and clarification logic as the local server.
+
 ## Validation and testing
 
-The test suite includes **23 passing automated tests** covering the following behaviors.
+The test suite includes **24 passing automated tests** covering the following behaviors.
 
 - Adaptive questions for vague, detailed and complex descriptions.
 - Incomplete, uncertain and custom answers.
@@ -242,6 +266,7 @@ The test suite includes **23 passing automated tests** covering the following be
 - Brief generation, acceptance checks and PDF validity.
 - Developer account isolation, project invitations and database persistence.
 - Versioned approvals, project deletion and invalidation of deleted invitations.
+- Vercel API routing and parsing of JSON request bodies.
 
 The published website has also been exercised end to end with a test project, including account registration, project creation, copied invitation access without client login, AI clarification, brief submission, developer review, PDF export and project deletion.
 
