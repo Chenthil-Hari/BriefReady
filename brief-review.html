@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf9f1">
+<title>Brief review — BriefReady</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="BriefReady home"><span class="brandmark"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6h13l4 4v16H8z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="m12 17 3 3 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Brief<span>Ready</span></a>
+  <a class="secondary nav-link" href="/developer?demo=1">Developer workspace <span>↗</span></a>
+</header>
+<main class="shell draft-shell">
+  <div class="workspace-head draft-workspace-head">
+    <div>
+      <div class="eyebrow"><span class="tiny-square"></span> BRIEF REVIEW</div>
+      <h1>Start with a clear brief<span>.</span></h1>
+      <p>Paste a project request to identify the agreed scope, unclear wording, outstanding decisions and questions to ask your client. Review, edit and copy your draft.</p>
+    </div>
+  </div>
+  <div class="draft-layout">
+    <section class="card draft-input">
+      <div class="draft-input-heading"><h2>Original project request</h2><button class="text-btn" id="use-example" type="button">Use example ↗</button></div>
+      <form id="draft-form">
+        <label class="sr-only" for="request-text">Original project request</label>
+        <textarea id="request-text" placeholder="I need a modern website for my bakery ASAP. Customers should be able to order cakes." rows="9" maxlength="4000" required></textarea>
+        <div class="draft-input-meta"><span class="tiny muted">Paste or type a client's request.</span><span class="tiny muted" id="char-count">0 / 4000</span></div>
+        <p class="tiny muted">Gemini analyzes the request. Keep private information out of your description. Local guidance is available if AI is busy.</p>
+        <button type="submit" class="primary full" id="generate-draft">Generate draft brief <span>→</span></button>
+        <p class="tiny draft-feedback" id="draft-input-status" role="status"></p>
+      </form>
+    </section>
+    <section class="card draft-output" id="draft-output" aria-live="polite" aria-busy="false" aria-label="Generated draft brief">
+      <div class="draft-empty">
+        <div class="feature-icon">▤</div>
+        <h2>Your draft brief will appear here.</h2>
+        <p>Enter a project request to review the requirements and questions before sharing them with your client.</p>
+      </div>
+    </section>
+  </div>
+  <footer><span>BriefReady · Built by Team IdeaMAtch</span><span>Clear scope. Better collaboration.</span></footer>
+</main>
+<script type="module" src="/brief-review.js"></script>
+</body>
+</html>

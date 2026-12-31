@@ -347,7 +347,7 @@ export function descriptionCoversQuestion(description,q){
   if(/conflict|specific (?:provider|gateway|account)|which (?:provider|gateway|account)|payment provider/i.test(topic))return false;
   if(['pages','page_structure','website_structure'].includes(id)&&has(/\b(?:one|single)[ -]page\b/i))return true;
   if(['pages','page_list','page_structure','page_content','website_structure','website_sections'].includes(id))return has(/\b(?:one|single)[ -]page\b.*\b(?:include|sections|same page)\b|\bpages\s*:\s*[^.]+(?:,| and )[^.]+|\binclude\b[^.]+(?:sections|pages)\b/i);
-  if(['content','content_ownership','content_readiness','website_materials'].includes(id))return has(/\b(?:client|we|i|tutor|business|owner)\s+(?:will\s+)?(?:supply|supplies|provide|provides|have|has)\s+(?:all|final|the final)?\s*(?=[^.]*\b(?:copy|text|written content|descriptions)\b)(?=[^.]*\b(?:images?|photos?|logo|branding)\b)[^.]+/i);
+  if(['content','content_ownership','content_readiness','website_materials'].includes(id))return has(/\b(?:client|we|i|tutor|business|owner)\s+(?:will\s+)?(?:supply|supplies|provide|provides|have|has)\s+(?:all(?: the)?(?: final)?|the final|final)?\s*(?=[^.]*\b(?:copy|text|written content|descriptions)\b)(?=[^.]*\b(?:images?|photos?|logo|branding)\b)[^.]+/i);
   if(['deadline','launch_timeline','launch_timing','timeline'].includes(id))return has(/\b(?:launch|live|deadline)\b[^.]*\b(?:within|by|on)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|next|[A-Z][a-z]+)\b|\b(?:no strict deadline|flexible deadline)\b/i);
   if(['design','design_style','visual_style','design_preference'].includes(id))return has(/\b(?:white|blue|green|black|ivory|sage|red|purple|orange|teal|navy)\b[^.]*\b(?:design|style|palette|layout|theme)\b|\b(?:design|style|palette|theme)\b[^.]*\b(?:white|blue|green|black|ivory|sage|red|purple|orange|teal|navy)\b/i);
   if(['channel','order_method','ordering_method','booking_flow','booking_channel','enquiry_channel','contact_method'].includes(id))return has(/\b(?:visitors|customers|students)\b[^.]*\b(?:tap the phone|phone number to call|call (?:us|our)|WhatsApp|website form|online checkout|select [^.]*appointment [^.]*calendar|select [^.]*slot [^.]*calendar)\b/i);
@@ -378,12 +378,21 @@ function positiveProjectDescription(description){
   return description.split(/(?<=[.!?])\s+|\n+/).map(sentence=>/^\s*(?:no|without)\b/i.test(sentence)?(sentence.split(/\b(?:but|however)\b/i)[1]||''):sentence).join(' ');
 }
 
+function needsBookingWorkflow(scope,answers){
+  const booking=/\b(?:book|booking|appointments?|reservations?|slots?|tutor|tutoring|lesson)\b/i;
+  if(!includesPositiveChoice(scope,booking))return false;
+  const byPhone=/\b(?:call|phone|telephone)\b[^.!?]{0,65}\b(?:book|schedule|reserve)\b|\b(?:book|schedule|reserve)\w*\b[^.!?]{0,35}\b(?:by|over the|via) phone\b/i;
+  if(!byPhone.test(scope))return true;
+  const onlineBooking=/\b(?:online (?:booking|calendar)|book online|booking (?:form|calendar|system)|available slots|website booking)\b/i;
+  return includesPositiveChoice(scope,onlineBooking)||onlineBooking.test(answers.channel||'');
+}
+
 // The fallback asks only questions supported by the project's stated purpose, even without Gemini.
 export function localPlan(description,answers={}) {
   if(vagueDescription(description))return validateQuestionPlan([businessQuestion,purposeQuestion]);
   const scope=positiveProjectDescription(description);
   const bakery=/\b(?:bakery|cake|cakes|baked goods)\b/i.test(description);
-  const booking=includesPositiveChoice(scope,/\b(?:book|booking|appointments?|reservations?|slots?|tutor|tutoring|lesson)\b/i);
+  const booking=needsBookingWorkflow(scope,answers);
   const ordering=includesPositiveChoice(scope,/\b(?:order|orders|ordering|sell|purchase|checkout|e-commerce|ecommerce|products?|cakes?)\b/i)||(!booking&&includesPositiveChoice(scope,/\b(?:shop|store)\b/i));
   const enquiry=/\b(?:enquir|inquir|quote|lead|request)\w*\b|\bcontact (?:form|request)\b/i.test(scope);
   const design=/\b(?:modern|design|style|beautiful|portfolio|branding|visual)\b/i.test(description);
@@ -534,7 +543,7 @@ export function dependentQuestions(description,answers,plan) {
   const relevant=[];
   const goal=[answers.visitor_goal,answers.project_goal,answers.visitor_goal_clarify,answers.channel_clarify].filter(isConfirmedAnswer).join(' ');
   const projectContext=`${positiveProjectDescription(description)} ${goal}`;
-  const booking=includesPositiveChoice(projectContext,/\b(?:book|booking|appointments?|reservations?|slots?|tutor|tutoring|lesson)\b/i);
+  const booking=needsBookingWorkflow(projectContext,answers);
   const ordering=includesPositiveChoice(projectContext,/\b(?:order|orders|ordering|sell|purchase|checkout|e-commerce|ecommerce|cakes?)\b/i)||(!booking&&includesPositiveChoice(projectContext,/\b(?:shop|store)\b/i));
   const tutoring=/\b(?:tutor|tutoring|lesson|lessons|students)\b/i.test(projectContext);
   const enquiry=/\b(?:enquir|inquir|quote|lead)\w*\b/i.test(projectContext);

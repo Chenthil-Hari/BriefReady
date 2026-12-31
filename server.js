@@ -7,7 +7,7 @@ try { process.loadEnvFile(); } catch (error) { if(error.code!=='ENOENT')throw er
 const {projectRoute} = await import('./projects.js');
 const {reserveQuota} = await import('./storage.js');
 const root = new URL('./',import.meta.url);
-const files = {'/':['home.html','text/html'], '/client':['index.html','text/html'], '/demo.js':['demo.js','text/javascript'], '/hero.js':['hero.js','text/javascript'], '/motion.js':['motion.js','text/javascript'], '/style.css':['style.css','text/css'], '/app.js':['app.js','text/javascript'], '/decisions.js':['decisions.js','text/javascript'], '/developer':['developer.html','text/html'], '/developer.js':['developer.js','text/javascript'], '/report.js':['report.js','text/javascript'], '/pdf.js':['pdf.js','text/javascript']};
+const files = {'/':['home.html','text/html'], '/client':['index.html','text/html'], '/brief-review':['brief-review.html','text/html'], '/brief-review.js':['brief-review.js','text/javascript'], '/draft.js':['draft.js','text/javascript'], '/demo.js':['demo.js','text/javascript'], '/hero.js':['hero.js','text/javascript'], '/motion.js':['motion.js','text/javascript'], '/style.css':['style.css','text/css'], '/app.js':['app.js','text/javascript'], '/decisions.js':['decisions.js','text/javascript'], '/developer':['developer.html','text/html'], '/developer.js':['developer.js','text/javascript'], '/report.js':['report.js','text/javascript'], '/pdf.js':['pdf.js','text/javascript']};
 const key=process.env.GEMINI_API_KEY;
 const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
 const publicPreview=process.env.BRIEFREADY_PUBLIC_PREVIEW==='1';

@@ -10,6 +10,10 @@
   },
   "rewrites": [
     {
+      "source": "/brief-review",
+      "destination": "/brief-review.html"
+    },
+    {
       "source": "/client",
       "destination": "/client.html"
     },

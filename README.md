@@ -4,7 +4,7 @@
 
 BriefReady is an AI-powered requirements clarification platform built by **Team IdeaMAtch** for freelancers, small development teams and nontechnical clients. It helps both sides agree on website scope, business rules and outstanding decisions before development begins.
 
-[Live website](https://brief-ready-six-chi.vercel.app) · [Try the developer demo](https://brief-ready-six-chi.vercel.app/developer?demo=1) · [Developer sign-in](https://brief-ready-six-chi.vercel.app/developer)
+[Review a project request](https://brief-ready-six-chi.vercel.app/brief-review) · [Live website](https://brief-ready-six-chi.vercel.app) · [Try the developer demo](https://brief-ready-six-chi.vercel.app/developer?demo=1) · [Developer sign-in](https://brief-ready-six-chi.vercel.app/developer)
 
 ## Problem statement
 
@@ -31,7 +31,9 @@ This problem affects three groups.
 
 ## Our solution
 
-BriefReady provides a guided conversation through which a client and developer build a shared understanding of a website.
+The public brief reviewer turns a pasted request into an editable draft. It quotes the original, distinguishes confirmed scope from unclear language and missing decisions, and provides a deliverables checklist and questions for the client. Users can edit each section, check deliverables and copy the full result without an account.
+
+BriefReady also provides a guided conversation through which a client and developer build a shared understanding of a website.
 
 A developer creates a project and shares a unique invitation. The client describes their idea in natural language, and the assistant identifies what is already established, what is missing and what needs clarification. It uses Gemini and deterministic decision rules to ask relevant questions, explain different options, handle conflicting requirements and adapt as the client responds.
 
@@ -43,6 +45,7 @@ The decision count reflects coverage of discovered questions. It is kept separat
 
 | Feature | Description |
 | --- | --- |
+| Public brief review | Paste a request, generate the draft, edit any section and copy the complete result. |
 | Developer workspace | Create and manage projects, track pending and approved briefs, copy unique invitation links and view client submissions. |
 | Invitation-based client access | Clients open a project-specific link and complete their brief without creating an account. |
 | Adaptive AI clarification | Gemini generates questions based on the original project description and previous answers. There is no predetermined question count. |
@@ -128,6 +131,8 @@ BriefReady/
 ├── index.html                 # Client clarification workspace
 ├── style.css                  # Responsive design and animations
 ├── hero.js                    # Interactive WebGL hero
+├── brief-review.html / brief-review.js  # Public draft editor and clipboard actions
+├── draft.js                   # Evidence classification and plain-text brief formatting
 ├── motion.js                  # UI motion and interaction effects
 ├── developer.js               # Developer dashboard and project actions
 ├── app.js                     # Client conversation, checklist and approval
@@ -154,6 +159,10 @@ BriefReady/
 ## Live website
 
 Visit the [BriefReady live website](https://brief-ready-six-chi.vercel.app).
+
+### Review a brief without signing in
+
+Open [Brief review](https://brief-ready-six-chi.vercel.app/brief-review), paste your own request or select **Use example**, then select **Generate draft brief**. Edit the result, mark a deliverable and use **Copy brief** to take the current version with you. Standalone drafts live in the current tab.
 
 ### Try the demo
 
@@ -223,6 +232,7 @@ The server starts at [http://localhost:3000](http://localhost:3000).
 
 | Page | Local URL |
 | --- | --- |
+| Brief review | http://localhost:3000/brief-review |
 | Homepage | http://localhost:3000 |
 | Developer sign-in | http://localhost:3000/developer |
 | Demo dashboard | http://localhost:3000/developer?demo=1 |
@@ -255,7 +265,7 @@ The dist directory contains only public browser assets. The serverless API is im
 
 ## Validation and testing
 
-The test suite includes **24 passing automated tests** covering the following behaviors.
+The test suite includes automated tests covering the following behaviors.
 
 - Adaptive questions for vague, detailed and complex descriptions.
 - Incomplete, uncertain and custom answers.

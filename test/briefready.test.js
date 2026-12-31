@@ -524,7 +524,7 @@ test('HTTP end-to-end: pages, accounts, isolated projects, invitation, approval,
     return {response,json:await response.json()};
   };
   try {
-    for (const path of ['/','/client','/developer','/developer?demo=1','/app.js','/developer.js','/style.css','/hero.js','/motion.js','/report.js','/pdf.js']) assert.equal((await fetch(server.address+path)).status,200,path);
+    for (const path of ['/','/client','/brief-review','/draft.js','/brief-review.js','/developer','/developer?demo=1','/app.js','/developer.js','/style.css','/hero.js','/motion.js','/report.js','/pdf.js']) assert.equal((await fetch(server.address+path)).status,200,path);
     for (const path of ['/.env','/briefready.sqlite','/projects.js','/suggestions.js']) assert.equal((await fetch(server.address+path)).status,404,path);
     assert.equal((await call('/status')).json.ai,false);
     assert.equal((await call('/suggest',{description:EXAMPLE,question:'Order?',answers:{}})).response.status,503);
