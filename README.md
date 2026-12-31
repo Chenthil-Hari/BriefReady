@@ -6,6 +6,8 @@ BriefReady is an AI-powered requirements clarification platform built by **Team 
 
 [Review a project request](https://brief-ready-six-chi.vercel.app/brief-review) · [Live website](https://brief-ready-six-chi.vercel.app) · [Try the developer demo](https://brief-ready-six-chi.vercel.app/developer?demo=1) · [Developer sign-in](https://brief-ready-six-chi.vercel.app/developer)
 
+[Round 2 build report (PDF)](output/pdf/BriefReady-Round-2.pdf)
+
 ## Problem statement
 
 Clients often describe websites using broad or ambiguous terms such as “modern”, “ASAP”, “online booking” or “take orders”. Developers need much more precise information to estimate the work, choose an implementation and define what successful delivery means.
