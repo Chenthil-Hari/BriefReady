@@ -4,7 +4,7 @@
 
 BriefReady is an AI-powered requirements clarification platform built by **Team IdeaMAtch** for freelancers, small development teams and nontechnical clients. It helps both sides agree on website scope, business rules and outstanding decisions before development begins.
 
-[Live website](https://briefready-ideamatch.evenhoop2.chatgpt.site) · [Try the developer demo](https://briefready-ideamatch.evenhoop2.chatgpt.site/developer?demo=1) · [Developer sign-in](https://briefready-ideamatch.evenhoop2.chatgpt.site/developer)
+[Live website](https://brief-ready-six-chi.vercel.app) · [Try the developer demo](https://brief-ready-six-chi.vercel.app/developer?demo=1) · [Developer sign-in](https://brief-ready-six-chi.vercel.app/developer)
 
 ## Problem statement
 
@@ -117,7 +117,7 @@ This workflow makes business decisions explicit and gives the developer observab
 | PDF generation | JavaScript | Build downloadable PDF reports from approved project decisions. |
 | Testing | Node.js built-in test runner | Automated logic, report, AI integration and HTTP workflow tests. |
 
-The public demo is hosted on ChatGPT Sites using a cloud Worker and persistent D1 storage. The repository provides a standalone Node.js and SQLite implementation for local development and a Vercel configuration for serverless deployment using persistent PostgreSQL storage.
+The public website is hosted on Vercel using serverless Node.js functions and persistent Neon PostgreSQL storage. The repository also provides a standalone Node.js and SQLite implementation for local development.
 
 ## Project structure
 
@@ -153,11 +153,11 @@ BriefReady/
 
 ## Live website
 
-Visit the [BriefReady live website](https://briefready-ideamatch.evenhoop2.chatgpt.site).
+Visit the [BriefReady live website](https://brief-ready-six-chi.vercel.app).
 
 ### Try the demo
 
-1. Open the [developer demo dashboard](https://briefready-ideamatch.evenhoop2.chatgpt.site/developer?demo=1).
+1. Open the [developer demo dashboard](https://brief-ready-six-chi.vercel.app/developer?demo=1).
 2. Select a pending sample project or create a new project.
 3. Open the client invitation in the same browser.
 4. Enter a website description and answer the tailored questions.
